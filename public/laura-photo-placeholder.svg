@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EFE8DE"/>
+  <circle cx="400" cy="360" r="140" fill="#D7C9B5"/>
+  <rect x="220" y="540" width="360" height="260" rx="120" fill="#D7C9B5"/>
+  <text x="400" y="900" text-anchor="middle" fill="#6A5E4B" font-family="Arial, sans-serif" font-size="32">Add Laura Photo</text>
+</svg>

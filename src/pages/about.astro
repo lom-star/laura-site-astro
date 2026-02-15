@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Laura Olarte | About Me">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Laura Olarte</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/about" class="active">About Me</a>
+        <a href="/journey">My Journey as an ITL</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about-flow" id="about-flow">
+    <section class="about-block" id="who-i-am">
+      <div class="container block-inner">
+        <div class="section-head">
+          <h2><span id="typed-about" data-full-text="About Me"></span></h2>
+          <h3>Who I Am</h3>
+          <p class="section-context">A quick introduction to who I am and how I approach legal work.</p>
+        </div>
+        <div class="section-content">
+          <p>
+            I am a lawyer trained in Colombia and called to the Bar in Ontario. My path has taken me through different legal systems, different expectations, and a lot of learning.
+          </p>
+          <p>
+            That process shaped how I work today: clear thinking, practical advice, and a strong focus on helping people understand what matters most.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-block" id="how-i-got-here">
+      <div class="container block-inner">
+        <div class="section-head">
+          <h3>How I Got Here</h3>
+          <p class="section-context">From traditional legal practice to adapting in a new legal system.</p>
+        </div>
+        <div class="section-content">
+          <p>
+            I began in traditional legal practice, including IP litigation work in Colombia. After moving to Canada, I completed my LL.M. in Canadian Law and went through the licensing process, including articling.
+          </p>
+          <p>
+            Those experiences helped me build not only legal knowledge, but also adaptability and resilience in unfamiliar professional environments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-block" id="what-i-do-now">
+      <div class="container block-inner">
+        <div class="section-head">
+          <h3>What I Do Now</h3>
+          <p class="section-context">How I apply legal thinking in practical, fast moving environments.</p>
+        </div>
+        <div class="section-content">
+          <ul>
+            <li>Work at the intersection of legal, privacy, and compliance.</li>
+            <li>Translate legal requirements into practical, operational steps.</li>
+            <li>Collaborate with cross functional teams to support risk informed decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-block" id="background-highlights">
+      <div class="container block-inner">
+        <div class="section-head">
+          <h3>Background Highlights</h3>
+          <p class="section-context">Key milestones from training, licensing, and communication.</p>
+        </div>
+        <div class="section-content">
+          <ul>
+            <li>Called to the Bar in Ontario (June 2025).</li>
+            <li>LL.M. in Canadian Law.</li>
+            <li>Law degree completed in Colombia.</li>
+            <li>Languages: Spanish (native), English (professional).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (!window.__aboutTypingInit) {
+      window.__aboutTypingInit = true;
+      const el = document.getElementById('typed-about');
+      const full = el?.getAttribute('data-full-text') || 'About Me';
+      if (el) {
+        el.textContent = '';
+        el.classList.add('typing-caret');
+        let i = 0;
+        const timer = setInterval(() => {
+          i += 1;
+          el.textContent = full.slice(0, i);
+          if (i >= full.length) {
+            clearInterval(timer);
+            el.classList.remove('typing-caret');
+          }
+        }, 70);
+      }
+    }
+  </script>
+</Layout>
+
+<style>
+  :global(body){margin:0;font-family:Inter,system-ui;background:#ffffff;color:#171717;overflow:hidden}
+  .container{width:min(1120px,92%);margin:0 auto}
+  .site-header{height:72px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ececec;position:sticky;top:0;z-index:20}
+  .header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:#111111}
+  h1{margin:0;font-size:1.25rem}
+  h2{margin:0 0 .2rem;font-size:clamp(2rem,3.6vw,2.8rem)}
+  h3{margin:0 0 .55rem;font-size:clamp(1.35rem,2.2vw,1.75rem)}
+
+  .top-nav{display:flex;gap:.9rem;flex-wrap:wrap}
+  .top-nav a{text-decoration:none;color:#2b2b2b;font-size:.84rem;text-transform:uppercase;letter-spacing:.03em;padding:.36rem .62rem;border-radius:999px}
+  .top-nav a:hover{background:#f5f5f5;color:#111111}
+  .top-nav .active{background:#111111;color:#fff}
+
+  .about-flow{
+    height:calc(100vh - 72px);
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+
+  .about-block{
+    scroll-snap-align:start;
+    min-height:max(410px, calc(80vh - 72px));
+    display:flex;
+    align-items:flex-start;
+    padding-top:.7rem;
+    border-bottom:1px solid #f1f1f1;
+  }
+
+  .block-inner{max-width:1120px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:1.1rem;align-items:start}
+  .section-head{position:sticky;top:.6rem}
+  .section-context{margin:.1rem 0 0;color:#6b7280;font-size:.88rem;line-height:1.5}
+  .section-content{max-width:760px}
+
+  p,li{color:#4b5563;line-height:1.68;font-size:.98rem}
+  ul{padding-left:1.1rem;margin:0}
+
+  .typing-caret::after{content:'|';margin-left:2px;color:#111111;animation:blink .8s steps(1,end) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  @media(max-width:900px){
+    .about-block{min-height:max(390px, calc(82vh - 72px));padding-top:.6rem}
+    .block-inner{grid-template-columns:1fr;gap:.6rem}
+    .section-head{position:static}
+  }
+</style>

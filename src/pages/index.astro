@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Laura Olarte | Home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="top-nav">
+        <a href="/" class="active">Home</a>
+        <a href="/about">About Me</a>
+        <a href="/journey">My Journey as an ITL</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero fade-in">
+    <section class="hero-copy">
+      <h2 class="reveal"><span id="typed-welcome" data-full-text="Welcome"></span></h2>
+      <p class="hero-name reveal"><span id="typed-name" data-full-text="I’m Laura Olarte"></span></p>
+      <p class="trust-strip reveal">Legal | Privacy | Compliance</p>
+
+      <div class="bio-row">
+        <div class="bio-text reveal">
+          <p>
+            I started my legal career in traditional practice, working on complex files that required precision, research, and careful reasoning. Over time, I realized that what I valued most was helping people understand complex rules and decide what to do next.
+          </p>
+          <p>
+            After adapting to a new legal system and professional culture, I moved into privacy and compliance. Today, I work where law, technology, and business meet, translating legal requirements into practical processes and supporting risk informed decisions.
+          </p>
+          <p>
+            I built this website as part of that story. It is a space where I share my ITL journey honestly, including the uncertainty, the learning curve, and the small wins along the way, so others can feel more prepared and less alone while building their own path.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/about" class="btn btn-primary">About Me</a>
+            <a href="/journey" class="btn btn-secondary">My Journey as an ITL</a>
+            <a href="/contact" class="btn btn-secondary">Contact</a>
+          </div>
+        </div>
+
+        <aside class="hero-media reveal" aria-hidden="true">
+          <img src="/laura-photo.jpg" alt="Laura Olarte" class="hero-photo" />
+          <div class="media-fade"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (!window.__heroTypingInit) {
+      window.__heroTypingInit = true;
+
+      const typedWelcome = document.getElementById('typed-welcome');
+      const typedName = document.getElementById('typed-name');
+
+      const typeText = (el, speed = 70) => {
+        if (!el) return Promise.resolve();
+        const full = el.getAttribute('data-full-text') || el.textContent || '';
+        el.textContent = '';
+        el.classList.add('typing-caret');
+
+        return new Promise((resolve) => {
+          let i = 0;
+          const timer = setInterval(() => {
+            i += 1;
+            el.textContent = full.slice(0, i);
+            if (i >= full.length) {
+              clearInterval(timer);
+              el.classList.remove('typing-caret');
+              resolve();
+            }
+          }, speed);
+        });
+      };
+
+      (async () => {
+        await typeText(typedWelcome, 65);
+        await typeText(typedName, 60);
+      })();
+
+      const revealEls = document.querySelectorAll('.reveal');
+      revealEls.forEach((el, i) => el.style.setProperty('--d', `${i * 70}ms`));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealEls.forEach((el) => io.observe(el));
+    }
+  </script>
+</Layout>
+
+<style>
+  :global(body){margin:0;font-family:Inter,system-ui;background:#ffffff;color:#171717;line-height:1.7}
+  :global(*){transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .container{width:min(1120px,92%);margin:0 auto}
+  .site-header{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ececec;position:sticky;top:0;z-index:10}
+  .header-inner{display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:1rem 0;flex-wrap:wrap}
+  h2{font-family:'Playfair Display',Georgia,serif;color:#111111}
+  .subtitle{margin:.2rem 0 0;color:#6b7280;font-size:.92rem}
+  .top-nav{display:flex;gap:.9rem;flex-wrap:wrap}
+  .top-nav a{position:relative;text-decoration:none;color:#2b2b2b;font-size:.84rem;text-transform:uppercase;letter-spacing:.03em;padding:.36rem .62rem;border-radius:999px}
+  .top-nav a::after{content:'';position:absolute;left:.62rem;right:.62rem;bottom:.12rem;height:1.5px;background:#111111;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+  .top-nav a:hover{background:#f5f5f5;color:#111111;transform:translateY(-1px)}
+  .top-nav a:hover::after,.top-nav a.active::after{transform:scaleX(1)}
+  .top-nav .active{background:#111111;color:#fff}
+  .top-nav .active::after{background:#fff}
+
+  .hero{padding:2.6rem 0 2.8rem}
+  h2{font-size:clamp(2.2rem,4vw,3rem);line-height:1.1;margin:0}
+  .hero-name{margin:.25rem 0 1.15rem;color:#111111;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15}
+  .typing-caret::after{content:'|';margin-left:2px;animation:blink .8s steps(1,end) infinite;color:#111111}
+  .hero-copy{min-width:0}
+  .bio-row{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:1.4rem;align-items:start}
+  .bio-text p{color:#4b5563;max-width:64ch;margin:0 0 1rem;font-size:1.02rem;line-height:1.8}
+  .trust-strip{margin:.35rem 0 .5rem;color:#111111;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.15rem}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0ms)}
+  .reveal.is-visible{opacity:1;transform:translateY(0)}
+
+  .btn{text-decoration:none;border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:.9rem}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:#111111;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .btn-primary:hover{background:#000000}
+  .btn-secondary{border:1px solid #d4d4d4;color:#111111;background:#fff}
+
+  .hero-media{position:relative;height:360px;width:400px;max-width:100%;justify-self:end;border-radius:22px;overflow:hidden;background:transparent;border:none}
+  .hero-photo{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    width:auto;
+    height:100%;
+    max-width:100%;
+    object-fit:contain;
+    object-position:center 62%;
+    border-radius:22px;
+    clip-path: inset(0 round 22px);
+    filter:saturate(1.02) contrast(1.02);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+    transition:transform .35s ease;
+  }
+  .hero-media:hover .hero-photo{transform:translate(-50%, -50%) scale(1.02)}
+  .media-fade{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 78% 25%, rgba(255,255,255,0.06), transparent 40%),
+      linear-gradient(to left, rgba(255,255,255,0.0) 60%, rgba(255,255,255,0.95) 100%);
+    pointer-events:none;
+  }
+
+  .fade-in{animation:fadeIn .6s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes blink{50%{opacity:0}}
+
+  @media(max-width:980px){
+    .bio-row{grid-template-columns:1fr}
+    .hero-media{min-height:340px;width:100%;justify-self:stretch}
+    .hero-photo{-webkit-mask-image:none;mask-image:none}
+    .media-fade{background:linear-gradient(to top, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.0) 45%)}
+  }
+</style>
